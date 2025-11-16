@@ -1,5 +1,8 @@
 package com.dark.armorblocks;
 
+import com.dark.armorblocks.init.ArmorblocksBlockEntitys;
+import com.dark.armorblocks.init.ArmorblocksBlocks;
+import com.dark.armorblocks.init.ArmorblocksItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +48,9 @@ public class Armorblocks {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        ArmorblocksBlocks.register(modEventBus);
+        ArmorblocksItems.register(modEventBus);
+        ArmorblocksBlockEntitys.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
